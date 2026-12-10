@@ -40,6 +40,7 @@ label {
 input {
     width: 100%;
     padding: 10px;
+    margin-bottom: 12px;
     border: 1px solid #bbbbbb;
     border-radius: 5px;
     font-size: 15px;
@@ -123,4 +124,3 @@ button {
     background: #4a9fe8;
     color: white;
 }
-
