@@ -1,104 +1,126 @@
 
-document.getElementById("calculateBtn").onclick = () => {
+document.addEventListener("DOMContentLoaded", function () {
 
-    var studentName = document.getElementById("studentName").value;
-    var rollNumber = document.getElementById("rollNumber").value;
+    document.getElementById("calculateBtn").addEventListener("click", function () {
 
-    var geography = Number(document.getElementById("geography").value);
-    var mathematics = Number(document.getElementById("mathematics").value);
-    var english = Number(document.getElementById("english").value);
-    var science = Number(document.getElementById("science").value);
+        var studentName = document.getElementById("studentName").value;
+        var rollNumber = document.getElementById("rollNumber").value;
 
-    var result = document.getElementById("result");
+        var geography = Number(document.getElementById("geography").value);
+        var mathematics = Number(document.getElementById("mathematics").value);
+        var english = Number(document.getElementById("english").value);
+        var science = Number(document.getElementById("science").value);
 
-    if (studentName.trim() === "" || rollNumber.trim() === "") {
-        result.innerHTML = "<b>Please enter Student Name and Roll Number!</b>";
-        return;
-    }
+        var result = document.getElementById("result");
 
-    var subjects = [
-        { name: "Geography", marks: geography },
-        { name: "Mathematics", marks: mathematics },
-        { name: "English", marks: english },
-        { name: "Science", marks: science }
-    ];
-
-    var totalMarks = 0;
-    var failCount = 0;
-
-    var bestSubject = subjects[0];
-    var lowestSubject = subjects[0];
-
-    for (var i = 0; i < subjects.length; i++) {
-
-        totalMarks = totalMarks + subjects[i].marks;
-
-        if (subjects[i].marks < 40) {
-            failCount++;
+        if (studentName.trim() === "" || rollNumber.trim() === "") {
+            result.innerHTML = "<b>Please enter Student Name and Roll Number!</b>";
+            return;
         }
 
-        if (subjects[i].marks > bestSubject.marks) {
-            bestSubject = subjects[i];
+        var marks = [
+            geography,
+            mathematics,
+            english,
+            science
+        ];
+
+        for (var i = 0; i < marks.length; i++) {
+            if (document.getElementById(
+                ["geography", "mathematics", "english", "science"][i]
+            ).value === "" || marks[i] < 0 || marks[i] > 100) {
+                result.innerHTML = "<b>Please enter valid marks between 0 and 100 for all subjects!</b>";
+                return;
+            }
         }
 
-        if (subjects[i].marks < lowestSubject.marks) {
-            lowestSubject = subjects[i];
+        var subjects = [
+            { name: "Geography", marks: geography },
+            { name: "Mathematics", marks: mathematics },
+            { name: "English", marks: english },
+            { name: "Science", marks: science }
+        ];
+
+        var totalMarks = 0;
+        var failCount = 0;
+
+        var bestSubject = subjects[0];
+        var lowestSubject = subjects[0];
+
+        for (var i = 0; i < subjects.length; i++) {
+
+            totalMarks = totalMarks + subjects[i].marks;
+
+            if (subjects[i].marks < 40) {
+                failCount++;
+            }
+
+            if (subjects[i].marks > bestSubject.marks) {
+                bestSubject = subjects[i];
+            }
+
+            if (subjects[i].marks < lowestSubject.marks) {
+                lowestSubject = subjects[i];
+            }
         }
-    }
 
-    var percentage = (totalMarks / 400) * 100;
+        var percentage = (totalMarks / 400) * 100;
 
-    var status;
+        var status;
 
-    if (failCount === 0 && percentage >= 40) {
-        status = "PASS";
-    } else {
-        status = "FAIL";
-    }
+        if (failCount === 0 && percentage >= 40) {
+            status = "PASS";
+        } else {
+            status = "FAIL";
+        }
 
-    var grade;
+        var grade;
 
-    if (percentage >= 90) {
-        grade = "A+";
-    }
-    else if (percentage >= 80) {
-        grade = "A";
-    }
-    else if (percentage >= 70) {
-        grade = "B";
-    }
-    else if (percentage >= 60) {
-        grade = "C";
-    }
-    else if (percentage >= 40) {
-        grade = "D";
-    }
-    else {
-        grade = "F";
-    }
+        if (percentage >= 90) {
+            grade = "A+";
+        }
+        else if (percentage >= 80) {
+            grade = "A";
+        }
+        else if (percentage >= 70) {
+            grade = "B";
+        }
+        else if (percentage >= 60) {
+            grade = "C";
+        }
+        else if (percentage >= 40) {
+            grade = "D";
+        }
+        else {
+            grade = "F";
+        }
 
-    result.innerHTML =
-        "<h3>Student Result Card</h3>" +
-        "<b>Name:</b> " + studentName + "<br>" +
-        "<b>Roll No:</b> " + rollNumber + "<br>" +
-        "<b>Total:</b> " + totalMarks + " / 400<br>" +
-        "<b>Percentage:</b> " + percentage.toFixed(1) + "%<br>" +
-        "<b>Grade:</b> " + grade + "<br>" +
-        "<b>Status:</b> " + status + "<br>" +
-        "<b>Best Subject:</b> " + bestSubject.name +
-        " (" + bestSubject.marks + ")<br>" +
-        "<b>Lowest Subject:</b> " + lowestSubject.name +
-        " (" + lowestSubject.marks + ")";
-};
+        result.innerHTML =
+            "<h3>Student Result Card</h3>" +
+            "<b>Name:</b> " + studentName + "<br>" +
+            "<b>Roll No:</b> " + rollNumber + "<br>" +
+            "<b>Total:</b> " + totalMarks + " / 400<br>" +
+            "<b>Percentage:</b> " + percentage.toFixed(1) + "%<br>" +
+            "<b>Grade:</b> " + grade + "<br>" +
+            "<b>Status:</b> " + status + "<br>" +
+            "<b>Best Subject:</b> " + bestSubject.name +
+            " (" + bestSubject.marks + ")<br>" +
+            "<b>Lowest Subject:</b> " + lowestSubject.name +
+            " (" + lowestSubject.marks + ")";
+
+    });
 
 
-document.getElementById("resetBtn").onclick = () => {
+    document.getElementById("resetBtn").addEventListener("click", function () {
 
-    var inputs = document.querySelectorAll("input");
+        var inputs = document.querySelectorAll("input");
 
-    for (var i = 0; i < inputs.length; i++) {
-        inputs[i].value = "";
-    }
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].value = "";
+        }
 
-    document.getElementById("result").innerHTML = "";
-};
+        document.getElementById("result").innerHTML = "";
+
+    });
+
+});
