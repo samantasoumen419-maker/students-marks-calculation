@@ -4,12 +4,10 @@ document.getElementById("calculateBtn").onclick = () => {
     var studentName = document.getElementById("studentName").value;
     var rollNumber = document.getElementById("rollNumber").value;
 
-    var history = Number(document.getElementById("history").value);
     var geography = Number(document.getElementById("geography").value);
     var mathematics = Number(document.getElementById("mathematics").value);
     var english = Number(document.getElementById("english").value);
     var science = Number(document.getElementById("science").value);
-    var bengali = Number(document.getElementById("Bengali").value);
 
     var result = document.getElementById("result");
 
@@ -19,12 +17,10 @@ document.getElementById("calculateBtn").onclick = () => {
     }
 
     var subjects = [
-        { name: "History", marks: history },
         { name: "Geography", marks: geography },
         { name: "Mathematics", marks: mathematics },
         { name: "English", marks: english },
-        { name: "Science", marks: science },
-        { name: "Bengali", marks: bengali }
+        { name: "Science", marks: science }
     ];
 
     var totalMarks = 0;
@@ -50,7 +46,7 @@ document.getElementById("calculateBtn").onclick = () => {
         }
     }
 
-    var percentage = (totalMarks / 600) * 100;
+    var percentage = (totalMarks / 400) * 100;
 
     var status;
 
@@ -85,7 +81,7 @@ document.getElementById("calculateBtn").onclick = () => {
         "<h3>Student Result Card</h3>" +
         "<b>Name:</b> " + studentName + "<br>" +
         "<b>Roll No:</b> " + rollNumber + "<br>" +
-        "<b>Total:</b> " + totalMarks + " / 600<br>" +
+        "<b>Total:</b> " + totalMarks + " / 400<br>" +
         "<b>Percentage:</b> " + percentage.toFixed(1) + "%<br>" +
         "<b>Grade:</b> " + grade + "<br>" +
         "<b>Status:</b> " + status + "<br>" +
