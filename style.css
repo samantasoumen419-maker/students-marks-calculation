@@ -108,10 +108,10 @@ button {
     z-index: 9999;
     display: inline-block;
     text-decoration: none;
-    background: #90d9a5;
-    color: #245c3b;
+    background: #65b5f5;
+    color: white;
     padding: 10px 25px;
-    border: 1px solid #579b6a;
+    border: 1px solid #4a9fe8;
     border-radius: 25px;
     font-size: 16px;
     font-weight: bold;
@@ -120,7 +120,7 @@ button {
 }
 
 .home-btn:hover {
-    background: #72c98d;
+    background: #4a9fe8;
     color: white;
 }
 
